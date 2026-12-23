@@ -16,5 +16,5 @@ module.exports = {
   geminiApiKey: process.env.GEMINI_API_KEY,
   gcpApiKey: process.env.GCP_API_KEY,
 
-  maxFileSizeMB: process.env.MAX_FILE_SIZE_MB
+  maxFileSizeMB: Number(process.env.MAX_FILE_SIZE_MB) || 5
 };
