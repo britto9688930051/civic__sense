@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report New Complaint | CivicSense</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/main.css" rel="stylesheet" />
+  <link href="/css/dashboard.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside id="csSidebar" class="cs-sidebar"></aside>
+    <div id="csSidebarBackdrop" class="sidebar-backdrop"></div>
+    <div class="cs-main-content">
+      <header id="csTopbar" class="cs-topbar"></header>
+      <main class="cs-page-body">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="cs-card p-4 p-md-5">
+              <h5 class="fw-bold text-success mb-1">Submit a Public Issue Complaint</h5>
+              <p class="text-muted small mb-4">Your complaint will receive a unique tracking ID and reach the Panchayat Administrator immediately.</p>
+
+              <div id="reportAlert" class="alert d-none" role="alert"></div>
+
+              <form id="reportComplaintForm">
+                <div class="row g-3">
+                  <div class="col-md-12">
+                    <label class="form-label fw-semibold" for="compTitle">Complaint Title *</label>
+                    <input type="text" id="compTitle" class="form-control" placeholder="e.g. Broken Street Light near Primary School" required />
+                  </div>
+
+                  <div class="col-md-8">
+                    <label class="form-label fw-semibold" for="compCategory">Issue Category *</label>
+                    <select id="compCategory" class="form-select" required>
+                      <option value="">-- Select Issue Category --</option>
+                      <option>Damaged Roads / Potholes</option>
+                      <option>Garbage Overflow</option>
+                      <option>Broken Street Lights</option>
+                      <option>Water Leakage</option>
+                      <option>Drainage Problems</option>
+                      <option>Public Property Damage</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4 d-flex align-items-end">
+                    <button type="button" id="aiDetectBtn" class="btn btn-cs-outline w-100">
+                      <i class="bi bi-stars me-1"></i> Auto-Detect Category
+                    </button>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label fw-semibold" for="compDescription">Description *</label>
+                    <textarea id="compDescription" class="form-control" rows="4" placeholder="Describe the issue clearly (severity, landmark, duration)..." required></textarea>
+                  </div>
+
+                  <div class="col-md-8">
+                    <label class="form-label fw-semibold" for="compLocation">Location / Landmark *</label>
+                    <input type="text" id="compLocation" class="form-control" placeholder="Street name, junction, nearby landmark" required />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold" for="compWard">Ward Number</label>
+                    <input type="text" id="compWard" class="form-control" placeholder="e.g. Ward 4" />
+                  </div>
+
+                  <div class="col-md-7">
+                    <label class="form-label fw-semibold" for="gpsDisplay">GPS Location</label>
+                    <div class="input-group">
+                      <input type="text" id="gpsDisplay" class="form-control" placeholder="Latitude, Longitude" readonly />
+                      <button type="button" id="captureGpsBtn" class="btn btn-outline-success">
+                        <i class="bi bi-geo-alt me-1"></i>Get GPS Location
+                      </button>
+                    </div>
+                    <input type="hidden" id="compLat" />
+                    <input type="hidden" id="compLng" />
+                  </div>
+
+                  <div class="col-md-5">
+                    <label class="form-label fw-semibold" for="compPhoto">Upload Issue Photo</label>
+                    <input type="file" id="compPhoto" class="form-control" accept="image/*" />
+                  </div>
+
+                  <div class="col-12">
+                    <img id="photoPreview" src="" alt="Issue preview" class="img-fluid rounded border d-none" style="max-height:220px;" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-cs-primary px-4 py-2 mt-4">
+                  <i class="bi bi-send-check me-1"></i> Submit Complaint
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard-layout.js"></script>
+  <script src="/js/citizen/report.js"></script>
+</body>
+</html>

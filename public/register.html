@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Registration | CivicSense</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/main.css" rel="stylesheet" />
+</head>
+<body data-public-page="register">
+  <div id="csPublicHeader"></div>
+
+  <main class="auth-wrapper">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="cs-card p-4 p-md-5 fade-in-up">
+            <div class="text-center mb-4">
+              <span class="cs-icon-box mb-3"><i class="bi bi-person-plus"></i></span>
+              <h2 class="fw-bold text-success mb-1">Citizen Account Registration</h2>
+              <p class="text-muted small mb-0">Register once to report civic issues and track Panchayat resolution</p>
+            </div>
+
+            <div id="registerAlert" class="alert d-none" role="alert"></div>
+
+            <form id="citizenRegisterForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" for="regFullName">Full Name *</label>
+                  <input type="text" class="form-control" id="regFullName" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" for="regMobile">Mobile Number *</label>
+                  <input type="tel" class="form-control" id="regMobile" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10-digit mobile number" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" for="regEmail">Email (Optional)</label>
+                  <input type="email" class="form-control" id="regEmail" placeholder="name@example.com" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" for="regWard">Ward Number / Area</label>
+                  <input type="text" class="form-control" id="regWard" placeholder="e.g. Ward 4" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold" for="regAddress">Residential Address</label>
+                  <textarea class="form-control" id="regAddress" rows="2" placeholder="Street, landmark, locality"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" for="regPassword">Password (5-Digit Number) *</label>
+                  <input type="password" class="form-control" id="regPassword" inputmode="numeric" pattern="[0-9]{5}" minlength="5" maxlength="5" placeholder="e.g. 12345" required />
+                  <div class="form-text">Must consist of exactly 5 numeric digits (0-9).</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" for="regConfirmPassword">Confirm Password *</label>
+                  <input type="password" class="form-control" id="regConfirmPassword" inputmode="numeric" pattern="[0-9]{5}" minlength="5" maxlength="5" placeholder="Re-enter 5 digits" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-cs-primary w-100 py-2 mt-4">
+                <i class="bi bi-check-circle me-1"></i> Create Citizen Account
+              </button>
+              <div class="text-center mt-3 small">
+                Already registered? <a href="/login.html" class="text-success fw-semibold">Sign in here</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="csPublicFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/public.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
